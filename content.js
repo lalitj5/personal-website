@@ -214,7 +214,7 @@ const portfolio = {
         "description": "If regulations are placed on Frontier Labs tomorrow to slow down capabilities research, how can we ensure that they are following through on their word?",
         "url": "",
         "previewImage": "previews/example-article.svg",
-        "date": "2026-12-04"
+        "date": "2026-12-05"
     },
     {
         "id": "ozone-layer",
@@ -223,7 +223,7 @@ const portfolio = {
         "description": "Brief discussion of how the ozone layer governance was created and parallels for AI Safety policy",
         "url": "",
         "previewImage": "previews/example-article.svg",
-        "date": "2026-11-29"
+        "date": "2026-12-02"
     },
     {
         "id": "subliminal-learning",
@@ -260,7 +260,13 @@ const portfolio = {
         { image: "images/gallery/ball.jpg" },
         { image: "images/gallery/flower.jpg" },
         { image: "images/gallery/gotcha.jpg" },
-        { image: "images/gallery/righthandrule.jpg" }
+        { image: "images/gallery/righthandrule.jpg" },
+        { image: "images/gallery/IMG_4531.jpg" },
+        { image: "images/gallery/IMG_4532.jpg" },
+        { image: "images/gallery/IMG_4535.jpg" },
+        { image: "images/gallery/IMG_4536.jpg" },
+        { image: "images/gallery/IMG_4537.jpg" },
+        { image: "images/gallery/IMG_4538.jpg" }
     ],
 
     // Resume. Fill in the TODO items; set pdf to e.g. "papers/resume.pdf" to show a download button.
@@ -273,13 +279,14 @@ const portfolio = {
                 heading: "Education",
                 entries: [
                     {
-                        title: "Georgia Institute of Technology -- GPA: 4.0/4.0",
+                        title: "Georgia Institute of Technology | GPA: 4.0/4.0",
                         location: "Atlanta, GA",
                         subtitle: "B.S. Math and Computing",
                         date: "May 2029",
                         bullets: [
                             "Coursework: Machine Learning, Data Structures and Algorithm Design, Quantum Computing",
-                            "Clubs: AI Safety Initiative @ GT Operations Team & Fellowships Facilitator, HackGT Operations Co-Director, CS 1301 TA"
+                            "Clubs: HackGT Operations Co-Director, Rubik's Cube Club, CS 1301 Teaching Assistant",
+                            "Workshops: Attended AIST/MAIA Workshop 3"
                         ]
                     }
                 ]
@@ -288,13 +295,23 @@ const portfolio = {
                 heading: "Experience",
                 entries: [
                     {
+                        title: "AI Safety Initiative at Georgia Tech",
+                        location: "Atlanta, GA",
+                        subtitle: "Operations Team & Technical and Policy Fellowship Facilitator",
+                        date: "Aug. 2026 – Present",
+                        bullets: [
+                            "Facilitated eight people cohorts for two technical and policy fellowships centered on guided discussion of AI Safety and risks of transformative AI; providing feedback to post-fellowship project for cohort fellows",
+                            "Creates and provides feedback on event marketing materials such as text blurbs and digital signage; posts to departmental email blasts; conducted 1:1s with aspiring organizers and facilitators to discuss university organizing",
+                            "Ran in-person hub of Swarm Alignment Apart Research Sprint; hosted kickoff meeting and team-matching; mentored projects through submission cycle; provided constructive feedback and comments for future direction"
+                        ]
+                    },
+                    {
                         title: "AI, But Simple | 270K+ IG Followers and 10K Subscribers",
                         location: "Atlanta, GA",
                         subtitle: "AI Research, Educational – Part-Time",
-                        date: "June 2025 – Present",
+                        date: "June 2025 – Aug. 2026",
                         bullets: [
                             "Built weekly code tutorials explaining new advances in machine learning and AI research infrastructure to 10K weekly readers and preparing comprehensive technical articles to go beside them (52% open rate)",
-                            "Implemented tiled GPU kernals to demonstrate 1.5x time speedup compared to naive implementations",
                             "Demonstrated data poisoning for LLM Security article and gaussian noise defense to reduce poisoned outputs by 7x; Used Sparse Autoencoders to visualize and map features to neurons and performed feature steering"
                         ]
                     },
@@ -334,14 +351,6 @@ const portfolio = {
                         bullets: [
                             "Architected an automated evaluation pipeline integrating Claude 4.5 Sonnet with the Dafny formal verifier to systematically generate adversarial code mutations – wrote independent tests and evaluations",
                             "Demonstrated that consistency-based LLM verifiers fail to detect 73.3% of logically equivalent specification attacks, highlighting critical semantic vulnerabilities in AI-driven program/codebase synthesis"
-                        ]
-                    },
-                    {
-                        title: "Personal Multi-Agentic Coding Harness | Python, FastAPI, NVIDIA Developer Pack, GithubAPI",
-                        bullets: [
-                            "Architected a multi-agent coding harness orchestrating DeepSeek V4 Flash as a planning agent and GLM 5.2 as a code-generation agent over NVIDIA's free-tier inference endpoints (Saving me 20 dollars per month)",
-                            "Built FastAPI backend that augments prompts with repo context pulled via the GitHub API, constraining planner output to 1024 tokens before handing structured plans to the coding agent",
-                            "Automated PR generation with human-in-the-loop approval, opening the harness's first end-to-end pull request; currently extending the coding agent to support multi-file writes"
                         ]
                     }
                 ]
