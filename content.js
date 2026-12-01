@@ -261,12 +261,12 @@ const portfolio = {
         { image: "images/gallery/flower.jpg" },
         { image: "images/gallery/gotcha.jpg" },
         { image: "images/gallery/righthandrule.jpg" },
-        { image: "images/gallery/IMG_4531.jpg" },
-        { image: "images/gallery/IMG_4532.jpg" },
-        { image: "images/gallery/IMG_4535.jpg" },
-        { image: "images/gallery/IMG_4536.jpg" },
-        { image: "images/gallery/IMG_4537.jpg" },
-        { image: "images/gallery/IMG_4538.jpg" }
+        { image: "images/gallery/gotcha2.jpg" },
+        { image: "images/gallery/spiderman.jpg" },
+        { image: "images/gallery/thumbsup.jpg" },
+        { image: "images/gallery/crimp.jpg" },
+        { image: "images/gallery/sphere.jpg" },
+        { image: "images/gallery/gojo.jpg" }
     ],
 
     // Resume. Fill in the TODO items; set pdf to e.g. "papers/resume.pdf" to show a download button.
