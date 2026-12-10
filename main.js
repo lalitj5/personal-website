@@ -295,6 +295,41 @@
         }
     }
 
+    // Newest dated item across Writing and Gallery (ties go to gallery).
+    function renderLatestAddition() {
+        const el = document.getElementById('latest-addition');
+        const candidates = [];
+        portfolio.writing.forEach(function (w) {
+            if (w.date) candidates.push({ date: w.date, tab: 'essays', label: w.title, kind: 'Writing', item: w, type: 'writing' });
+        });
+        portfolio.gallery.forEach(function (g) {
+            if (g.date) candidates.push({ date: g.date, tab: 'gallery', label: g.title || 'New piece', kind: 'Gallery', item: g, type: 'gallery' });
+        });
+        if (!candidates.length) return;
+        let latest = candidates[0];
+        candidates.forEach(function (c) { if (c.date >= latest.date) latest = c; });
+
+        const d = new Date(latest.date + 'T00:00:00');
+        const when = d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+        el.textContent = 'Latest addition (' + latest.kind + ', ' + when + '): ';
+        const link = document.createElement('a');
+        link.textContent = latest.label;
+        link.href = '#' + latest.tab;
+        link.addEventListener('click', function (e) {
+            e.preventDefault();
+            switchTab(latest.tab);
+            const distance = (portfolioSection.getBoundingClientRect().top - 24) / 2;
+            animateScrollBy(distance, 1000);
+            // Open the item once the scroll has settled
+            setTimeout(function () {
+                if (latest.type === 'gallery') openLightbox(latest.item, null);
+                else openPreview(latest.item, 'writing');
+            }, 1000);
+        });
+        el.appendChild(link);
+        el.hidden = false;
+    }
+
     function animateScrollBy(distance, duration) {
         if (Math.abs(distance) < 1) return;
         const startY = window.scrollY;
@@ -601,6 +636,7 @@
     }
     renderWritingGrid(portfolio.writing);
     loadRecentWork();
+    renderLatestAddition();
 
     writingViewToggle.addEventListener('click', function () {
         if (writingViewMode === 'grid') {

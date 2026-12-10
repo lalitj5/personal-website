@@ -256,7 +256,10 @@ const portfolio = {
 
     // Photography / art.
     // Fields: image (web-sized file). Optional: alt, title, caption, category ("Photography" | "Art"), date
+    // Optional per-item "date" (YYYY-MM-DD) feeds the "Latest addition" line on the front page.
+    // Add new items at the TOP of this list (it shows first) and give them a date.
     gallery: [
+        { image: "images/gallery/reflection.jpg", title: "Reflection", date: "2026-12-10" },
         { image: "images/gallery/ball.jpg" },
         { image: "images/gallery/flower.jpg" },
         { image: "images/gallery/gotcha.jpg" },
