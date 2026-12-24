@@ -146,7 +146,12 @@
                     <div class="card-grid" id="grid-writing"></div>
                 </div>
                 <div class="tab-panel" id="panel-essays" role="tabpanel" aria-labelledby="tab-essays" hidden>
-                    <div class="card-grid" id="grid-essays"></div>
+                    <div class="subtab-bar" role="tablist" aria-label="Writing type">
+                        <button type="button" class="subtab is-active" role="tab" id="subtab-freewrites" aria-selected="true" aria-controls="grid-freewrites">Free-writes</button>
+                        <button type="button" class="subtab" role="tab" id="subtab-structured" aria-selected="false" aria-controls="grid-essays">Structured writes</button>
+                    </div>
+                    <div class="card-grid" id="grid-freewrites" role="tabpanel" aria-labelledby="subtab-freewrites"></div>
+                    <div class="card-grid" id="grid-essays" role="tabpanel" aria-labelledby="subtab-structured" hidden></div>
                 </div>
                 <div class="tab-panel" id="panel-gallery" role="tabpanel" aria-labelledby="tab-gallery" hidden>
                     <div class="gallery-grid" id="grid-gallery"></div>
@@ -173,6 +178,7 @@
     <div class="preview-backdrop" hidden></div>
 
     <aside class="preview-panel" aria-hidden="true" aria-labelledby="preview-title" aria-modal="true">
+        <div class="preview-resize-handle" role="separator" aria-orientation="vertical" aria-label="Resize sidebar" tabindex="0"></div>
         <div class="preview-panel-inner">
             <button class="preview-close" type="button" aria-label="Close preview">&times;</button>
 

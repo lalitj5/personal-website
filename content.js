@@ -214,7 +214,7 @@ const portfolio = {
         "description": "If regulations are placed on Frontier Labs tomorrow to slow down capabilities research, how can we ensure that they are following through on their word?",
         "url": "",
         "previewImage": "previews/example-article.svg",
-        "date": "2026-12-06"
+        "date": "2026-12-26"
     },
     {
         "id": "ozone-layer",
@@ -223,7 +223,7 @@ const portfolio = {
         "description": "Brief discussion of how the ozone layer governance was created and parallels for AI Safety policy",
         "url": "",
         "previewImage": "previews/example-article.svg",
-        "date": "2026-12-04"
+        "date": "2026-12-20"
     },
     {
         "id": "subliminal-learning",
@@ -254,6 +254,19 @@ const portfolio = {
     }
     ],
 
+    // Free-writes: unedited, shown in the sidebar only (no outside link).
+    // Fields: id, title, teaser, body (full text; blank line = new paragraph), date ("YYYY-MM-DD")
+    // Add new items at the TOP.
+    freewrites: [
+        {
+            "id": "freewrite-example",
+            "title": "Example free-write",
+            "teaser": "Replace me with a real free-write.",
+            "body": "First paragraph of the free-write.\n\nSecond paragraph.",
+            "date": "2026-12-23"
+        }
+    ],
+
     // Photography / art.
     // Fields: image (web-sized file). Optional: alt, title, caption, category ("Photography" | "Art"), date
     // Optional per-item "date" (YYYY-MM-DD) feeds the "Latest addition" line on the front page.
@@ -282,7 +295,7 @@ const portfolio = {
                 heading: "Education",
                 entries: [
                     {
-                        title: "Georgia Institute of Technology | GPA: 4.0/4.0",
+                        title: "Georgia Institute of Technology",
                         location: "Atlanta, GA",
                         subtitle: "B.S. Math and Computing",
                         date: "May 2029",

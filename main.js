@@ -5,6 +5,7 @@
     const gridWriting = document.getElementById('grid-writing');
     const portfolioSection = document.querySelector('.portfolio');
     const gridEssays = document.getElementById('grid-essays');
+    const gridFreewrites = document.getElementById('grid-freewrites');
     const gridGallery = document.getElementById('grid-gallery');
     const resumeContent = document.getElementById('resume-content');
     const tabOrder = Array.from(tabs).map(function (t) { return t.id.replace('tab-', ''); });
@@ -398,6 +399,42 @@
         });
     });
 
+    // Drag the left edge of the sidebar to resize it (free-writes only)
+    const resizeHandle = document.querySelector('.preview-resize-handle');
+    let savedPanelWidth = parseInt(localStorage.getItem('freewritePanelWidth'), 10) || 0;
+
+    function setPanelWidth(px) {
+        savedPanelWidth = Math.max(320, Math.min(px, window.innerWidth * 0.9));
+        previewPanel.style.width = savedPanelWidth + 'px';
+    }
+
+    resizeHandle.addEventListener('pointerdown', function (event) {
+        event.preventDefault();
+        resizeHandle.setPointerCapture(event.pointerId);
+        resizeHandle.classList.add('is-dragging');
+        previewPanel.classList.add('is-resizing');
+    });
+    resizeHandle.addEventListener('pointermove', function (event) {
+        if (!resizeHandle.hasPointerCapture(event.pointerId)) return;
+        setPanelWidth(window.innerWidth - event.clientX);
+    });
+    function endResize(event) {
+        if (!resizeHandle.hasPointerCapture(event.pointerId)) return;
+        resizeHandle.releasePointerCapture(event.pointerId);
+        resizeHandle.classList.remove('is-dragging');
+        previewPanel.classList.remove('is-resizing');
+        localStorage.setItem('freewritePanelWidth', String(Math.round(savedPanelWidth)));
+    }
+    resizeHandle.addEventListener('pointerup', endResize);
+    resizeHandle.addEventListener('pointercancel', endResize);
+    resizeHandle.addEventListener('keydown', function (event) {
+        if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+        event.preventDefault();
+        const current = previewPanel.getBoundingClientRect().width;
+        setPanelWidth(current + (event.key === 'ArrowLeft' ? 40 : -40));
+        localStorage.setItem('freewritePanelWidth', String(Math.round(savedPanelWidth)));
+    });
+
     function openPreview(item, type) {
         lastFocusedElement = document.activeElement;
 
@@ -410,7 +447,7 @@
         } else if (type === 'gallery') {
             previewMeta.textContent = [item.category, item.date ? formatDate(item.date) : ''].filter(Boolean).join(' · ');
             previewMeta.hidden = !previewMeta.textContent;
-        } else if ((type === 'writing' || type === 'essays') && item.date) {
+        } else if ((type === 'writing' || type === 'essays' || type === 'freewrites') && item.date) {
             previewMeta.textContent = formatDate(item.date);
             previewMeta.hidden = false;
         } else {
@@ -426,7 +463,22 @@
             previewEmbedContainer.style.display = 'none';
         }
 
-        if (type === 'gallery') {
+        // Free-writes show their full text in the panel, with no outside link
+        previewDescription.style.whiteSpace = type === 'freewrites' ? 'pre-wrap' : '';
+        previewPanel.classList.toggle('is-resizable', type === 'freewrites');
+        previewPanel.style.width = type === 'freewrites' && savedPanelWidth ? savedPanelWidth + 'px' : '';
+        if (type === 'freewrites') {
+            previewDescription.textContent = item.body || '';
+            previewImage.closest('.preview-image-wrap').style.display = 'none';
+            previewOverleafLink.style.display = 'none';
+            previewGitHubLink.style.display = 'none';
+        } else {
+            previewImage.closest('.preview-image-wrap').style.display = '';
+        }
+
+        if (type === 'freewrites') {
+            // handled above
+        } else if (type === 'gallery') {
             previewOverleafLink.style.display = 'none';
             previewGitHubLink.style.display = 'none';
         } else if (type === 'writing' || type === 'essays') {
@@ -617,6 +669,25 @@
     } else {
         renderEmpty(gridEssays, 'Essays and research notes coming soon.');
     }
+    if (portfolio.freewrites && portfolio.freewrites.length) {
+        renderCards(gridFreewrites, portfolio.freewrites, 'freewrites');
+    } else {
+        renderEmpty(gridFreewrites, 'Free-writes coming soon.');
+    }
+    const subtabs = [
+        { btn: document.getElementById('subtab-freewrites'), grid: gridFreewrites },
+        { btn: document.getElementById('subtab-structured'), grid: gridEssays }
+    ];
+    subtabs.forEach(function (t) {
+        t.btn.addEventListener('click', function () {
+            subtabs.forEach(function (o) {
+                const on = o === t;
+                o.btn.classList.toggle('is-active', on);
+                o.btn.setAttribute('aria-selected', on ? 'true' : 'false');
+                o.grid.hidden = !on;
+            });
+        });
+    });
     renderGallery(portfolio.gallery);
     renderResume(portfolio.resume);
 
