@@ -6,8 +6,16 @@
 const KEY = 'annotations';
 
 function redisConfig() {
-    const url = process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL;
-    const token = process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN;
+    // Marketplace stores can add a custom prefix (e.g. MYSTORE_KV_REST_API_URL), so match by suffix.
+    const env = process.env;
+    const find = function (suffixes) {
+        const name = Object.keys(env).find(function (k) {
+            return suffixes.some(function (x) { return k === x || k.endsWith('_' + x); }) && env[k];
+        });
+        return name ? env[name] : '';
+    };
+    const url = find(['KV_REST_API_URL', 'UPSTASH_REDIS_REST_URL']);
+    const token = find(['KV_REST_API_TOKEN', 'UPSTASH_REDIS_REST_TOKEN']);
     if (!url || !token) throw new Error('Redis env vars are not set');
     return { url: url.replace(/\/$/, ''), token };
 }

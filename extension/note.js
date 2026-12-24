@@ -14,12 +14,14 @@ async function save() {
     const page = parseInt($('page').value, 10);
     if (page > 0) body.page = page;
     try {
-        const res = await fetch(cfg.siteUrl.replace(/\/$/, '') + '/api/annotations', {
+        // Only the origin matters; ignore any path the user pasted (e.g. /api/annotations)
+        const endpoint = new URL(cfg.siteUrl.trim()).origin + '/api/annotations';
+        const res = await fetch(endpoint, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + cfg.token },
             body: JSON.stringify(body)
         });
-        if (!res.ok) throw new Error(res.status === 401 ? 'Wrong token' : 'Error ' + res.status);
+        if (!res.ok) throw new Error(res.status === 401 ? 'Wrong token' : 'Error ' + res.status + ' from ' + endpoint);
         status.textContent = 'Saved!';
         setTimeout(function () { window.close(); }, 600);
     } catch (e) {
