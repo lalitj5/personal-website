@@ -6,6 +6,8 @@
     const portfolioSection = document.querySelector('.portfolio');
     const gridEssays = document.getElementById('grid-essays');
     const gridFreewrites = document.getElementById('grid-freewrites');
+    const gridAnnotations = document.getElementById('grid-annotations');
+    const previewAnnotations = document.getElementById('preview-annotations');
     const gridGallery = document.getElementById('grid-gallery');
     const resumeContent = document.getElementById('resume-content');
     const tabOrder = Array.from(tabs).map(function (t) { return t.id.replace('tab-', ''); });
@@ -447,7 +449,7 @@
         } else if (type === 'gallery') {
             previewMeta.textContent = [item.category, item.date ? formatDate(item.date) : ''].filter(Boolean).join(' · ');
             previewMeta.hidden = !previewMeta.textContent;
-        } else if ((type === 'writing' || type === 'essays' || type === 'freewrites') && item.date) {
+        } else if ((type === 'writing' || type === 'essays' || type === 'freewrites' || type === 'annotations') && item.date) {
             previewMeta.textContent = formatDate(item.date);
             previewMeta.hidden = false;
         } else {
@@ -465,8 +467,9 @@
 
         // Free-writes show their full text in the panel, with no outside link
         previewDescription.style.whiteSpace = type === 'freewrites' ? 'pre-wrap' : '';
-        previewPanel.classList.toggle('is-resizable', type === 'freewrites');
-        previewPanel.style.width = type === 'freewrites' && savedPanelWidth ? savedPanelWidth + 'px' : '';
+        const resizable = type === 'freewrites' || type === 'annotations';
+        previewPanel.classList.toggle('is-resizable', resizable);
+        previewPanel.style.width = resizable && savedPanelWidth ? savedPanelWidth + 'px' : '';
         if (type === 'freewrites') {
             previewDescription.textContent = item.body || '';
             previewImage.closest('.preview-image-wrap').style.display = 'none';
@@ -476,7 +479,43 @@
             previewImage.closest('.preview-image-wrap').style.display = '';
         }
 
-        if (type === 'freewrites') {
+        // Annotations: list each quote with its note beneath
+        previewAnnotations.innerHTML = '';
+        previewAnnotations.hidden = type !== 'annotations';
+        if (type === 'annotations') {
+            previewDescription.textContent = item.description || '';
+            previewImage.closest('.preview-image-wrap').style.display = 'none';
+            (item.items || []).forEach(function (a) {
+                const block = document.createElement('div');
+                block.className = 'annotation-item';
+                const quote = document.createElement('blockquote');
+                quote.className = 'annotation-quote';
+                quote.textContent = a.quote;
+                block.appendChild(quote);
+                if (a.page) {
+                    const pg = document.createElement('p');
+                    pg.className = 'annotation-page';
+                    pg.textContent = 'p. ' + a.page;
+                    block.appendChild(pg);
+                }
+                const note = document.createElement('p');
+                note.className = 'annotation-note';
+                note.textContent = a.note;
+                block.appendChild(note);
+                previewAnnotations.appendChild(block);
+            });
+        }
+
+        if (type === 'annotations') {
+            if (item.url) {
+                previewOverleafLink.href = item.url;
+                previewOverleafLink.textContent = item.type === 'pdf' ? 'Open PDF' : 'Open source';
+                previewOverleafLink.style.display = 'inline-block';
+            } else {
+                previewOverleafLink.style.display = 'none';
+            }
+            previewGitHubLink.style.display = 'none';
+        } else if (type === 'freewrites') {
             // handled above
         } else if (type === 'gallery') {
             previewOverleafLink.style.display = 'none';
@@ -688,6 +727,24 @@
             });
         });
     });
+    function renderAnnotations() {
+        if (portfolio.annotations && portfolio.annotations.length) {
+            renderCards(gridAnnotations, portfolio.annotations, 'annotations');
+        } else {
+            renderEmpty(gridAnnotations, 'Annotations coming soon.');
+        }
+    }
+    renderAnnotations();
+    // Pull live annotations from the API; the static list in content.js is the fallback
+    fetch('/api/annotations')
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (list) {
+            if (Array.isArray(list) && list.length) {
+                portfolio.annotations = list;
+                renderAnnotations();
+            }
+        })
+        .catch(function () {});
     renderGallery(portfolio.gallery);
     renderResume(portfolio.resume);
 

@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Annotate</title>
+<style>
+ body{font:14px system-ui,sans-serif;margin:16px;color:#222}
+ label{display:block;margin:10px 0 4px;font-weight:600;font-size:12px}
+ textarea,input{width:100%;box-sizing:border-box;font:inherit;padding:6px}
+ textarea{resize:vertical}
+ #quote{height:110px;font-style:italic} #note{height:130px}
+ .row{display:flex;gap:8px;align-items:center;margin-top:14px}
+ button{font:inherit;padding:6px 14px;cursor:pointer}
+ #status{font-size:12px}
+</style></head>
+<body>
+ <label for="title">Source title</label><input id="title">
+ <label for="quote">Quote</label><textarea id="quote"></textarea>
+ <label for="note">Your note</label><textarea id="note" autofocus></textarea>
+ <label for="page">PDF page (optional)</label><input id="page" type="number" min="1" style="width:100px">
+ <div class="row"><button id="save">Save (Ctrl+Enter)</button><span id="status"></span></div>
+ <script src="note.js"></script>
+</body></html>
