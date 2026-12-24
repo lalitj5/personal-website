@@ -53,6 +53,7 @@
                     aria-controls="panel-projects"
                 >Projects</button>
                 <button class="tab" role="tab" id="tab-essays" aria-selected="false" aria-controls="panel-essays" tabindex="-1">Writing</button>
+                <button class="tab" role="tab" id="tab-annotations" aria-selected="false" aria-controls="panel-annotations" tabindex="-1">Annotations</button>
                 <button class="tab" role="tab" id="tab-gallery" aria-selected="false" aria-controls="panel-gallery" tabindex="-1">Gallery</button>
                                 <button
                     class="tab"
@@ -153,6 +154,9 @@
                     <div class="card-grid" id="grid-freewrites" role="tabpanel" aria-labelledby="subtab-freewrites"></div>
                     <div class="card-grid" id="grid-essays" role="tabpanel" aria-labelledby="subtab-structured" hidden></div>
                 </div>
+                <div class="tab-panel" id="panel-annotations" role="tabpanel" aria-labelledby="tab-annotations" hidden>
+                    <div class="card-grid" id="grid-annotations"></div>
+                </div>
                 <div class="tab-panel" id="panel-gallery" role="tabpanel" aria-labelledby="tab-gallery" hidden>
                     <div class="gallery-grid" id="grid-gallery"></div>
                 </div>
@@ -190,6 +194,7 @@
                 <p class="preview-meta"></p>
                 <h2 class="preview-title" id="preview-title"></h2>
                 <p class="preview-description"></p>
+                <div id="preview-annotations" class="preview-annotations" hidden></div>
                 
                 <div id="preview-embed-container" style="display: none;"></div>
 

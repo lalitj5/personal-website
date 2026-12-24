@@ -267,6 +267,24 @@ const portfolio = {
         }
     ],
 
+    // Annotations: notes on things I've read, shown in the sidebar.
+    // Fields: id, title, teaser, url (source), type ("web" | "pdf"), date ("YYYY-MM-DD"),
+    // items: [{ quote, note, page? }]. Add new sources at the TOP.
+    annotations: [
+        {
+            "id": "annotation-example",
+            "title": "Example annotated source",
+            "teaser": "Replace me with a real annotated reading.",
+            "url": "https://example.com",
+            "type": "web",
+            "date": "2026-12-23",
+            "items": [
+                { "quote": "A passage I highlighted from the source.", "note": "My thoughts on that passage." },
+                { "quote": "Another highlighted passage.", "note": "A follow-up thought.", "page": 3 }
+            ]
+        }
+    ],
+
     // Photography / art.
     // Fields: image (web-sized file). Optional: alt, title, caption, category ("Photography" | "Art"), date
     // Optional per-item "date" (YYYY-MM-DD) feeds the "Latest addition" line on the front page.
