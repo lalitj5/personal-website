@@ -437,6 +437,54 @@
         localStorage.setItem('freewritePanelWidth', String(Math.round(savedPanelWidth)));
     });
 
+    // Free-write body: blank line = new paragraph; lines starting with #, ##, ### are headings.
+    // Wrap text in *asterisks* for italics and **double asterisks** for bold.
+    function appendInline(el, text) {
+        text.split(/(\*\*[^*]+\*\*|\*[^*]+\*)/).forEach(function (part) {
+            if (part.length > 4 && part.startsWith('**') && part.endsWith('**')) {
+                const b = document.createElement('strong');
+                b.textContent = part.slice(2, -2);
+                el.appendChild(b);
+            } else if (part.length > 2 && part.startsWith('*') && part.endsWith('*')) {
+                const i = document.createElement('em');
+                i.textContent = part.slice(1, -1);
+                el.appendChild(i);
+            } else if (part) {
+                el.appendChild(document.createTextNode(part));
+            }
+        });
+    }
+
+    function renderFreewriteBody(body) {
+        previewAnnotations.classList.add('freewrite-body');
+
+        // Word count of the body only (markdown symbols stripped), updated from the text itself
+        const words = body.replace(/^#{1,3}\s+/gm, '').replace(/\*/g, '').split(/\s+/).filter(Boolean).length;
+        const info = document.createElement('div');
+        info.className = 'freewrite-info';
+        const count = document.createElement('p');
+        count.className = 'freewrite-wordcount';
+        count.textContent = words.toLocaleString('en-US') + (words === 1 ? ' word' : ' words');
+        const feedback = document.createElement('p');
+        feedback.className = 'freewrite-feedback';
+        feedback.textContent = 'Feedback welcome: please send all feedback to lalit[at]gatech[dot]edu';
+        info.appendChild(count);
+        info.appendChild(feedback);
+        previewAnnotations.appendChild(info);
+
+        body.split(/\n{2,}/).forEach(function (chunk) {
+            chunk = chunk.trim();
+            if (!chunk) return;
+            const m = chunk.match(/^(#{1,3})\s+(.*)$/s);
+            const el = document.createElement(m ? 'h' + (m[1].length + 2) : 'p');
+            el.className = m ? 'freewrite-heading' : 'freewrite-paragraph';
+            appendInline(el, m ? m[2] : chunk);
+            previewAnnotations.appendChild(el);
+        });
+    }
+
+    let currentPreviewItem = null;
+
     function openPreview(item, type) {
         lastFocusedElement = document.activeElement;
 
@@ -466,12 +514,11 @@
         }
 
         // Free-writes show their full text in the panel, with no outside link
-        previewDescription.style.whiteSpace = type === 'freewrites' ? 'pre-wrap' : '';
         const resizable = type === 'freewrites' || type === 'annotations';
         previewPanel.classList.toggle('is-resizable', resizable);
         previewPanel.style.width = resizable && savedPanelWidth ? savedPanelWidth + 'px' : '';
         if (type === 'freewrites') {
-            previewDescription.textContent = item.body || '';
+            previewDescription.textContent = '';
             previewImage.closest('.preview-image-wrap').style.display = 'none';
             previewOverleafLink.style.display = 'none';
             previewGitHubLink.style.display = 'none';
@@ -481,7 +528,29 @@
 
         // Annotations: list each quote with its note beneath
         previewAnnotations.innerHTML = '';
-        previewAnnotations.hidden = type !== 'annotations';
+        previewAnnotations.classList.remove('freewrite-body');
+        previewAnnotations.hidden = type !== 'annotations' && type !== 'freewrites';
+        if (type === 'freewrites') {
+            currentPreviewItem = item;
+            if (item.body !== undefined || !item.file) {
+                renderFreewriteBody(item.body || '');
+            } else {
+                // Body lives in its own file (item.file); fetch once, then cache on the item
+                const loading = document.createElement('p');
+                loading.className = 'freewrite-paragraph';
+                loading.textContent = 'Loading…';
+                previewAnnotations.appendChild(loading);
+                fetch(item.file)
+                    .then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); })
+                    .then(function (text) { item.body = text; })
+                    .catch(function () { item.body = 'Could not load this free-write.'; })
+                    .then(function () {
+                        if (currentPreviewItem !== item) return; // another item was opened meanwhile
+                        previewAnnotations.innerHTML = '';
+                        renderFreewriteBody(item.body);
+                    });
+            }
+        }
         if (type === 'annotations') {
             previewDescription.textContent = item.description || '';
             previewImage.closest('.preview-image-wrap').style.display = 'none';

@@ -255,14 +255,16 @@ const portfolio = {
     ],
 
     // Free-writes: unedited, shown in the sidebar only (no outside link).
-    // Fields: id, title, teaser, body (full text; blank line = new paragraph), date ("YYYY-MM-DD")
+    // Fields: id, title, teaser, file (path to the text, e.g. "freewrites/my-essay.md"), date ("YYYY-MM-DD")
+    // The text lives in its own file in /freewrites. Format: blank line = new paragraph,
+    // # / ## / ### = headings, *italic*, **bold**. (A "body" string works too for very short ones.)
     // Add new items at the TOP.
     freewrites: [
         {
-            "id": "freewrite-example",
-            "title": "Example free-write",
-            "teaser": "Replace me with a real free-write.",
-            "body": "First paragraph of the free-write.\n\nSecond paragraph.",
+            "id": "concentration",
+            "title": "Reasoning of Concentration of Power",
+            "teaser": "My arguments for the risk of Concentration of Power",
+            "file": "freewrites/concentration.md",
             "date": "2026-12-23"
         }
     ],
